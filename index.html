@@ -71,12 +71,82 @@
       outline: 3px solid #547a52;
       outline-offset: 3px;
     }
+
+    .brand-badge {
+      position: fixed;
+      z-index: 1;
+      top: max(16px, env(safe-area-inset-top));
+      left: max(16px, env(safe-area-inset-left));
+      display: grid;
+      width: 116px;
+      justify-items: center;
+      padding: 8px 8px 9px;
+      border: 1px solid rgb(48 77 63 / 15%);
+      border-radius: 20px;
+      background: rgb(255 255 255 / 92%);
+      box-shadow: 0 5px 18px rgb(34 55 43 / 12%);
+      backdrop-filter: blur(10px);
+    }
+
+    .mascot-art {
+      display: block;
+      width: 98px;
+      height: 122px;
+      object-fit: contain;
+      animation: mascot-float 2.8s ease-in-out infinite;
+      transform-origin: 50% 85%;
+    }
+
+    .brand-name {
+      color: #20231f;
+      font: 750 11px/1.35 system-ui, sans-serif;
+      letter-spacing: .16em;
+      text-align: center;
+    }
+
+    .brand-name span {
+      display: block;
+      color: #66776c;
+      font-size: 10px;
+      font-weight: 550;
+      letter-spacing: .18em;
+    }
+
+    @keyframes mascot-float {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    @media (max-width: 420px) {
+      .brand-badge {
+        width: 92px;
+        padding: 6px;
+        border-radius: 16px;
+      }
+
+      .mascot-art {
+        width: 78px;
+        height: 96px;
+      }
+
+      .brand-name { font-size: 9px; }
+      .brand-name span { font-size: 9px; }
+      .view-toggle { padding: 9px 12px; font-size: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-art { animation: none; }
+    }
   </style>
 </head>
 <body>
   <main class="viewer" id="viewer">
     <img class="photo" src="photo.png" alt="夏日主题海报：红色果汁瓶与西瓜切片，薄荷绿色背景上点缀着水珠">
   </main>
+  <aside class="brand-badge" aria-label="NAIXILE 奈喜乐标志">
+    <img class="mascot-art" src="mascot.png" alt="手持饮料的 NAIXILE 人物标志">
+    <div class="brand-name">NAIXILE<span>奈喜乐</span></div>
+  </aside>
   <button class="view-toggle" id="view-toggle" type="button" aria-pressed="false">查看原图</button>
   <script>
     const viewer = document.querySelector("#viewer");
