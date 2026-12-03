@@ -15,33 +15,79 @@
     }
 
     body {
-      display: grid;
       min-height: 100vh;
       min-height: 100svh;
-      place-items: center;
-      overflow: hidden;
       background: #dcebe3;
     }
 
-    main {
+    .viewer {
       display: grid;
       width: 100%;
       height: 100vh;
       height: 100svh;
       place-items: center;
+      overflow: auto;
     }
 
-    img {
+    .photo {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
+
+    .viewer.is-original {
+      display: block;
+    }
+
+    .viewer.is-original .photo {
+      width: auto;
+      height: auto;
+      max-width: none;
+      max-height: none;
+    }
+
+    .view-toggle {
+      position: fixed;
+      z-index: 1;
+      top: max(16px, env(safe-area-inset-top));
+      right: max(16px, env(safe-area-inset-right));
+      padding: 10px 15px;
+      border: 1px solid rgb(48 77 63 / 18%);
+      border-radius: 999px;
+      background: rgb(248 252 249 / 88%);
+      color: #284739;
+      font: 600 14px/1.2 system-ui, sans-serif;
+      box-shadow: 0 4px 16px rgb(34 55 43 / 12%);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+
+    .view-toggle:hover {
+      background: #fff;
+    }
+
+    .view-toggle:focus-visible {
+      outline: 3px solid #547a52;
+      outline-offset: 3px;
+    }
   </style>
 </head>
 <body>
-  <main>
-    <img src="photo.png" alt="夏日主题海报：红色果汁瓶与西瓜切片，薄荷绿色背景上点缀着水珠">
+  <main class="viewer" id="viewer">
+    <img class="photo" src="photo.png" alt="夏日主题海报：红色果汁瓶与西瓜切片，薄荷绿色背景上点缀着水珠">
   </main>
+  <button class="view-toggle" id="view-toggle" type="button" aria-pressed="false">查看原图</button>
+  <script>
+    const viewer = document.querySelector("#viewer");
+    const viewToggle = document.querySelector("#view-toggle");
+
+    viewToggle.addEventListener("click", () => {
+      const isOriginal = viewer.classList.toggle("is-original");
+      viewToggle.setAttribute("aria-pressed", String(isOriginal));
+      viewToggle.textContent = isOriginal ? "适配屏幕" : "查看原图";
+      if (isOriginal) viewer.scrollTo(0, 0);
+    });
+  </script>
 </body>
 </html>
