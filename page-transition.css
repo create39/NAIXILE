@@ -15,10 +15,11 @@
   background: radial-gradient(
     circle at var(--origin-x, 50vw) var(--origin-y, 50vh),
     #fff0c7 0 1.5%,
-    #efc46e 2% 6%,
-    #d89b52 8% 17%,
-    #91a573 34%,
-    #5b7757 58%,
+    #ffd36d 2% 6%,
+    #ef8b47 8% 17%,
+    #c94f54 25%,
+    #b8bd7a 42%,
+    #79a36c 68%,
     #244333 100%
   );
   clip-path: circle(0 at var(--origin-x, 50vw) var(--origin-y, 50vh));
@@ -29,18 +30,60 @@
     circle at var(--origin-x, 50vw) var(--origin-y, 50vh),
     #fffefa 0 2%,
     #f6f3eb 11%,
-    #e8eada 38%,
-    #d6dfcd 67%,
+    #efc46e 28%,
+    #e8eada 45%,
+    #d6dfcd 72%,
+    #79a36c 88%,
     #244333 100%
   );
 }
 
+.juice-fruit {
+  position: absolute;
+  z-index: 1;
+  top: var(--origin-y, 50vh);
+  left: var(--origin-x, 50vw);
+  opacity: 0;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  font-size: clamp(28px, 5vw, 52px);
+  line-height: 1;
+  filter: drop-shadow(0 5px 8px rgb(36 67 51 / 18%));
+}
+
+.juice-transition.is-active .juice-fruit {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+  animation-fill-mode: both;
+}
+
+.juice-transition.is-active .juice-fruit--apple { animation-name: fruit-pop-apple; }
+.juice-transition.is-active .juice-fruit--orange { animation-name: fruit-pop-orange; }
+.juice-transition.is-active .juice-fruit--berry { animation-name: fruit-pop-berry; }
+
 .juice-transition.is-active .juice-orb {
-  animation: juice-swell 760ms cubic-bezier(.16, 1, .3, 1) forwards;
+  animation: juice-swell 380ms cubic-bezier(.16, 1, .3, 1) forwards;
 }
 
 @keyframes juice-swell {
   to { clip-path: circle(180vmax at var(--origin-x, 50vw) var(--origin-y, 50vh)); }
+}
+
+@keyframes fruit-pop-apple {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.25) rotate(-25deg); }
+  32% { opacity: 1; transform: translate(calc(-50% - 30px), calc(-50% - 34px)) scale(1.05) rotate(-8deg); }
+  100% { opacity: 0; transform: translate(calc(-50% - 68px), calc(-50% - 76px)) scale(.7) rotate(-18deg); }
+}
+
+@keyframes fruit-pop-orange {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.25) rotate(25deg); }
+  32% { opacity: 1; transform: translate(calc(-50% + 34px), calc(-50% - 24px)) scale(1.05) rotate(10deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + 78px), calc(-50% - 52px)) scale(.72) rotate(24deg); }
+}
+
+@keyframes fruit-pop-berry {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.25) rotate(-10deg); }
+  32% { opacity: 1; transform: translate(calc(-50% - 8px), calc(-50% + 38px)) scale(1.05) rotate(8deg); }
+  100% { opacity: 0; transform: translate(calc(-50% - 18px), calc(-50% + 82px)) scale(.72) rotate(18deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
