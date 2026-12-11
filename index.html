@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3eb">
+  <link rel="stylesheet" href="page-transition.css">
   <title>NAIXILE — 奈喜乐果饮</title>
   <style>
     :root {
@@ -346,8 +347,12 @@
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
+  <script src="page-transition.js" defer></script>
 </head>
 <body>
+  <div class="juice-transition" data-juice-transition aria-hidden="true">
+    <span class="juice-orb"></span>
+  </div>
   <main>
     <section class="hero" id="top" aria-labelledby="hero-title">
       <header class="site-header">
@@ -357,7 +362,7 @@
           </span>
           <span class="brand-name">NAIXILE<small>奈喜乐 · 鲜果日常</small></span>
         </a>
-        <a class="header-link" href="fruit-world.html">探索果味 <span aria-hidden="true">↗</span></a>
+        <a class="header-link" href="fruit-world.html" data-page-transition="fruit">探索果味 <span aria-hidden="true">↗</span></a>
       </header>
 
       <div class="hero-shell">
@@ -365,7 +370,7 @@
           <p class="eyebrow">Real fruit, real joy</p>
           <h1 id="hero-title">把自然鲜果，<br><em>装进每一天。</em></h1>
           <p class="hero-description">从清晨的第一口清新，到午后的一点甜。让熟悉的果香，成为日常里刚刚好的小确幸。</p>
-          <a class="enter-button" href="fruit-world.html">进入水果世界</a>
+          <a class="enter-button" href="fruit-world.html" data-page-transition="fruit">进入水果世界</a>
           <p class="hero-note">鲜果灵感 · 轻松好滋味</p>
         </div>
 

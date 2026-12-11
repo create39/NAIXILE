@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3eb">
   <meta name="description" content="探索 NAIXILE 奈喜乐的鲜果灵感：青苹果、石榴鲜榨与绿意果昔。">
+  <link rel="stylesheet" href="page-transition.css">
   <title>鲜果世界 — NAIXILE 奈喜乐</title>
   <style>
     :root {
@@ -14,7 +15,7 @@
       --ink: #20372a;
       --muted: #626b5f;
       --line: #e5e5d9;
-      --gold: #b38b51;
+      --gold: #806b48;
       --forest: #244333;
     }
 
@@ -222,6 +223,83 @@
       letter-spacing: .1em;
     }
 
+    .brand-culture {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(32px, 7vw, 100px);
+      margin-top: clamp(72px, 9vw, 112px);
+      padding: clamp(32px, 5vw, 60px) 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .culture-intro h2 {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 600;
+      letter-spacing: -.06em;
+      line-height: 1.35;
+    }
+
+    .culture-intro h2 em {
+      color: var(--forest);
+      font-style: normal;
+    }
+
+    .culture-manifesto {
+      max-width: 22ch;
+      margin: 25px 0 0;
+      color: var(--forest);
+      font-size: clamp(18px, 2vw, 23px);
+      font-weight: 650;
+      line-height: 1.6;
+    }
+
+    .culture-story {
+      align-self: center;
+      max-width: 680px;
+    }
+
+    .culture-story > p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .culture-values {
+      margin: 28px 0 0;
+    }
+
+    .culture-value {
+      display: grid;
+      grid-template-columns: minmax(92px, .34fr) 1fr;
+      gap: 20px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .culture-value dt {
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .culture-value dd {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .culture-source {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
     .back-to-top {
       color: var(--forest);
       text-decoration: none;
@@ -254,6 +332,10 @@
       .fruit-copy h2 { font-size: 14px; }
       .fruit-copy p { font-size: 11px; }
       .fruit-number { display: none; }
+      .brand-culture { grid-template-columns: 1fr; gap: 24px; }
+      .culture-intro h2 { font-size: 34px; }
+      .culture-manifesto { max-width: 32ch; margin-top: 16px; }
+      .culture-story { max-width: none; }
     }
 
     @media (max-width: 460px) {
@@ -274,14 +356,17 @@
   </style>
 </head>
 <body>
+  <div class="juice-transition" data-juice-transition aria-hidden="true">
+    <span class="juice-orb"></span>
+  </div>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="返回 NAIXILE 奈喜乐首页">
+    <a class="brand" href="index.html" data-page-transition="home" aria-label="返回 NAIXILE 奈喜乐首页">
       <span class="brand-avatar">
         <img class="mascot-art" src="mascot.png" alt="">
       </span>
       <span class="brand-name">NAIXILE<small>奈喜乐 · 鲜果日常</small></span>
     </a>
-    <a class="header-link" href="index.html"><span aria-hidden="true">↖</span>返回首页</a>
+    <a class="header-link" href="index.html" data-page-transition="home"><span aria-hidden="true">↖</span>返回首页</a>
   </header>
 
   <main class="fruit-world" aria-labelledby="gallery-title">
@@ -332,10 +417,36 @@
       </article>
     </div>
 
+    <section class="brand-culture" aria-labelledby="brand-culture-title">
+      <div class="culture-intro">
+        <h2 id="brand-culture-title">奈喜乐的<br><em>品牌文化</em></h2>
+        <p class="culture-manifesto">把自然鲜果，装进每一天。</p>
+      </div>
+      <div class="culture-story">
+        <p>奈喜乐从自然鲜果中汲取灵感，让清新、酸甜与轻盈走进日常。从清晨的第一口，到午后的一点甜，熟悉的果香是生活里刚刚好的小确幸。</p>
+        <dl class="culture-values">
+          <div class="culture-value">
+            <dt>自然鲜果</dt>
+            <dd>以鲜果为灵感，让清新、酸甜与轻盈成为日常风味的一部分。</dd>
+          </div>
+          <div class="culture-value">
+            <dt>轻松欢喜</dt>
+            <dd>不必等待特别时刻，一口熟悉果香也能为平凡日子添点好心情。</dd>
+          </div>
+          <div class="culture-value">
+            <dt>四季果味</dt>
+            <dd>从青苹果、石榴到绿意果昔，呈现各有个性的果味灵感。</dd>
+          </div>
+        </dl>
+        <p class="culture-source">品牌内容依据 NAIXILE 官网首页文案与本页产品介绍整理。</p>
+      </div>
+    </section>
+
     <footer class="gallery-footer">
       <span>NAIXILE — 奈喜乐 · 鲜果日常</span>
-      <a class="back-to-top" href="index.html">回到首页 ↑</a>
+      <a class="back-to-top" href="index.html" data-page-transition="home">回到首页 ↑</a>
     </footer>
   </main>
+  <script src="page-transition.js" defer></script>
 </body>
 </html>
