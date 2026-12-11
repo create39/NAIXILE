@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="探索 NAIXILE 奈喜乐的鲜果灵感：青苹果、石榴鲜榨与绿意果昔。">
+  <title>鲜果世界 — NAIXILE 奈喜乐</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f3eb;
+      --white: #fffefa;
+      --ink: #20372a;
+      --muted: #626b5f;
+      --line: #e5e5d9;
+      --gold: #b38b51;
+      --forest: #244333;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: #fcfbf7;
+      color: var(--ink);
+      font: 15px/1.6 "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      display: flex;
+      width: min(100% - 64px, 1260px);
+      height: 92px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 auto;
+      border-bottom: 1px solid rgb(43 62 47 / 10%);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-avatar {
+      display: grid;
+      width: 47px;
+      height: 49px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgb(44 62 48 / 10%);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .mascot-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: mascot-float 2.8s ease-in-out infinite;
+      transform-origin: 50% 85%;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .19em;
+      line-height: 1.35;
+    }
+
+    .brand-name small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 550;
+      letter-spacing: .22em;
+    }
+
+    .header-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .header-link:hover,
+    .back-to-top:hover { color: var(--gold); }
+
+    .header-link span { color: var(--gold); font-size: 18px; }
+
+    .fruit-world {
+      max-width: 1324px;
+      min-height: calc(100vh - 92px);
+      margin: 0 auto;
+      padding: clamp(72px, 9vw, 122px) 32px clamp(72px, 8vw, 106px);
+    }
+
+    .gallery-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .gallery-kicker {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .22em;
+    }
+
+    .gallery-heading h1 {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 600;
+      letter-spacing: -.06em;
+      line-height: 1.3;
+    }
+
+    .gallery-description {
+      max-width: 300px;
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .fruit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .fruit-card {
+      overflow: hidden;
+      border: 1px solid #e8e7de;
+      background: var(--white);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .fruit-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 38px rgb(32 55 42 / 10%);
+    }
+
+    .fruit-image-frame {
+      display: grid;
+      aspect-ratio: 1.38;
+      place-items: center;
+      overflow: hidden;
+      background: #f1efe8;
+    }
+
+    .fruit-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 320ms ease;
+    }
+
+    .fruit-card:hover .fruit-image { transform: scale(1.035); }
+
+    .fruit-copy {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 8px;
+      padding: 18px 19px 20px;
+      border-top: 1px solid #efeee8;
+    }
+
+    .fruit-copy h2 {
+      margin: 0 0 4px;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .fruit-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .fruit-number {
+      padding-top: 3px;
+      color: #806b48;
+      font-size: 10px;
+      letter-spacing: .12em;
+    }
+
+    .gallery-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: #626b5f;
+      font-size: 11px;
+      letter-spacing: .1em;
+    }
+
+    .back-to-top {
+      color: var(--forest);
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    @keyframes mascot-float {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-4px) rotate(1deg); }
+    }
+
+    @media (max-width: 760px) {
+      .site-header { width: calc(100% - 40px); height: 76px; }
+      .brand-avatar { width: 41px; height: 43px; border-radius: 13px; }
+      .brand { gap: 9px; }
+      .brand-name { font-size: 11px; }
+      .brand-name small { font-size: 9px; }
+      .fruit-world { min-height: calc(100vh - 76px); padding: 72px 20px 56px; }
+      .gallery-heading { display: block; margin-bottom: 25px; }
+      .gallery-heading h1 { font-size: 34px; }
+      .gallery-description { margin-top: 10px; }
+      .fruit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .fruit-image-frame { aspect-ratio: 1.05; }
+      .fruit-copy { grid-template-columns: 1fr; gap: 3px; padding: 13px; }
+      .fruit-copy h2 { font-size: 14px; }
+      .fruit-copy p { font-size: 11px; }
+      .fruit-number { display: none; }
+    }
+
+    @media (max-width: 460px) {
+      .header-link { font-size: 12px; }
+      .fruit-grid { grid-template-columns: 1fr; gap: 15px; }
+      .fruit-image-frame { aspect-ratio: 1.45; }
+      .fruit-copy { grid-template-columns: 1fr auto; padding: 15px 17px; }
+      .fruit-copy h2 { font-size: 15px; }
+      .fruit-copy p { font-size: 12px; }
+      .fruit-number { display: block; }
+      .gallery-footer { margin-top: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-art { animation: none; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="返回 NAIXILE 奈喜乐首页">
+      <span class="brand-avatar">
+        <img class="mascot-art" src="mascot.png" alt="">
+      </span>
+      <span class="brand-name">NAIXILE<small>奈喜乐 · 鲜果日常</small></span>
+    </a>
+    <a class="header-link" href="index.html"><span aria-hidden="true">↖</span>返回首页</a>
+  </header>
+
+  <main class="fruit-world" aria-labelledby="gallery-title">
+    <header class="gallery-heading">
+      <div>
+        <p class="gallery-kicker">NAIXILE · FRUIT COLLECTION</p>
+        <h1 id="gallery-title">鲜果有味，四季有光。</h1>
+      </div>
+      <p class="gallery-description">每一种果香，都有自己的鲜活个性。<br>找到今天最想尝的那一款。</p>
+    </header>
+
+    <div class="fruit-grid">
+      <article class="fruit-card">
+        <div class="fruit-image-frame">
+          <img class="fruit-image" src="fruit-apple.jpg" alt="青苹果与金黄色果汁饮品" loading="lazy">
+        </div>
+        <div class="fruit-copy">
+          <div>
+            <h2>青苹果鲜果</h2>
+            <p>清新微酸，轻盈爽口。</p>
+          </div>
+          <span class="fruit-number">01 / FRUIT</span>
+        </div>
+      </article>
+      <article class="fruit-card">
+        <div class="fruit-image-frame">
+          <img class="fruit-image" src="fruit-pomegranate.jpg" alt="石榴与红色果汁饮品" loading="lazy">
+        </div>
+        <div class="fruit-copy">
+          <div>
+            <h2>石榴鲜榨</h2>
+            <p>酸甜饱满，鲜活浓郁。</p>
+          </div>
+          <span class="fruit-number">02 / FRUIT</span>
+        </div>
+      </article>
+      <article class="fruit-card">
+        <div class="fruit-image-frame">
+          <img class="fruit-image" src="fruit-green.jpg" alt="绿叶蔬果与绿色果汁饮品" loading="lazy">
+        </div>
+        <div class="fruit-copy">
+          <div>
+            <h2>绿意果昔</h2>
+            <p>果蔬相遇，清新有活力。</p>
+          </div>
+          <span class="fruit-number">03 / FRUIT</span>
+        </div>
+      </article>
+    </div>
+
+    <footer class="gallery-footer">
+      <span>NAIXILE — 奈喜乐 · 鲜果日常</span>
+      <a class="back-to-top" href="index.html">回到首页 ↑</a>
+    </footer>
+  </main>
+</body>
+</html>
