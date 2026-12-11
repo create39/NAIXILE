@@ -49,7 +49,7 @@
         navigate();
       };
 
-      const fallback = window.setTimeout(navigate, 1000);
+      const fallback = window.setTimeout(navigate, 650);
       orb.addEventListener("animationend", onAnimationEnd, { once: true });
     });
   });
