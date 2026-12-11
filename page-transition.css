@@ -1,0 +1,48 @@
+.juice-transition {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.juice-transition.is-active { visibility: visible; }
+
+.juice-orb {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--origin-x, 50vw) var(--origin-y, 50vh),
+    #fff0c7 0 1.5%,
+    #efc46e 2% 6%,
+    #d89b52 8% 17%,
+    #91a573 34%,
+    #5b7757 58%,
+    #244333 100%
+  );
+  clip-path: circle(0 at var(--origin-x, 50vw) var(--origin-y, 50vh));
+}
+
+.juice-transition[data-direction="home"] .juice-orb {
+  background: radial-gradient(
+    circle at var(--origin-x, 50vw) var(--origin-y, 50vh),
+    #fffefa 0 2%,
+    #f6f3eb 11%,
+    #e8eada 38%,
+    #d6dfcd 67%,
+    #244333 100%
+  );
+}
+
+.juice-transition.is-active .juice-orb {
+  animation: juice-swell 760ms cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+@keyframes juice-swell {
+  to { clip-path: circle(180vmax at var(--origin-x, 50vw) var(--origin-y, 50vh)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juice-transition { display: none; }
+}
